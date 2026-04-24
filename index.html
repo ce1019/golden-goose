@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="成功日记">
+<meta name="theme-color" content="#f7f4ef">
+<title>成功日记 · 钱钱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f4ef;
+    --warm-white: #fefcf8;
+    --ink: #1a1714;
+    --ink-60: rgba(26,23,20,0.6);
+    --ink-30: rgba(26,23,20,0.3);
+    --ink-10: rgba(26,23,20,0.1);
+    --gold: #c49a3c;
+    --gold-light: #f5e8c8;
+    --teal: #2d7d6f;
+    --teal-light: #e0f0ed;
+    --serif: 'Noto Serif SC', serif;
+    --sans: 'Noto Sans SC', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    background: var(--cream);
+    font-family: var(--sans);
+    color: var(--ink);
+    overscroll-behavior: none;
+  }
+
+  .app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 56px 24px 24px;
+    background: var(--cream);
+    position: relative;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-60);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .header-date {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--ink-60);
+    font-weight: 300;
+  }
+  .header-dog {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  /* ── Quote card ── */
+  .quote-card {
+    margin: 0 16px 16px;
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s;
+    -webkit-user-select: none;
+  }
+  .quote-card:active { transform: scale(0.98); }
+  .quote-card::before {
+    content: '\201C';
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    font-family: var(--serif);
+    font-size: 120px;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .badge-book { background: rgba(196,154,60,0.2); color: #e8c06a; }
+  .badge-mine { background: rgba(45,125,111,0.3); color: #7dd4c8; }
+  .quote-text {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.75;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .quote-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+  .quote-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    margin-top: 16px;
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Stats row ── */
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    padding: 0 16px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    flex: 1;
+    background: var(--warm-white);
+    border: 0.5px solid var(--ink-10);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--ink-60);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin: 0 16px 16px;
+    background: var(--warm-white);
+    border: 0.5px solid var(--ink-10);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 16px 20px 0;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-60);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── Input area ── */
+  .input-area {
+    padding: 12px 16px 16px;
+  }
+  .input-wrap {
+    position: relative;
+  }
+  textarea {
+    width: 100%;
+    border: 0.5px solid var(--ink-10);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: var(--sans);
+    font-weight: 300;
+    resize: none;
+    height: 80px;
+    color: var(--ink);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  textarea:focus { outline: none; border-color: var(--gold); }
+  textarea::placeholder { color: var(--ink-30); }
+  .add-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 14px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: var(--sans);
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .add-btn:active { transform: scale(0.98); opacity: 0.85; }
+
+  /* ── Diary list ── */
+  .diary-list {
+    padding: 8px 0;
+  }
+  .diary-empty {
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-30);
+    font-weight: 300;
+  }
+  .diary-entry {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 20px;
+    gap: 12px;
+    border-bottom: 0.5px solid var(--ink-10);
+    animation: fadeIn 0.3s ease;
+  }
+  .diary-entry:last-child { border-bottom: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .entry-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .entry-content { flex: 1; }
+  .entry-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 300;
+    margin-bottom: 2px;
+  }
+  .entry-date {
+    font-size: 11px;
+    color: var(--ink-30);
+  }
+  .entry-del {
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: var(--ink-30);
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: color 0.15s;
+  }
+  .entry-del:active { color: #c0392b; }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 24px 16px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-30);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 99px;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-eyebrow">小狗钱钱</div>
+    <div class="header-title">成功日记</div>
+    <div class="header-date" id="today-date"></div>
+    <div class="header-dog">🐕</div>
+  </div>
+
+  <div class="quote-card" id="quote-card" onclick="nextQuote()">
+    <span class="quote-badge badge-book" id="quote-badge">书中智慧</span>
+    <div class="quote-text" id="quote-text">富有是一件好事，它让你有能力帮助更多的人。</div>
+    <div class="quote-sub" id="quote-sub">——《小狗钱钱》核心理念</div>
+    <div class="quote-hint">点击换一条</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="streak-num">0</div>
+      <div class="stat-label">🔥 连续天数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="total-num">0</div>
+      <div class="stat-label">✦ 成功记录</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">记录今日成功</div>
+    <div class="input-area">
+      <textarea id="new-entry" placeholder="今天你做到了什么？哪怕是一件小事…"></textarea>
+      <button class="add-btn" onclick="addEntry()">记录这条成功 ✓</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header" style="padding-bottom:8px;">我的成功日记</div>
+    <div class="diary-list" id="diary-list"></div>
+  </div>
+
+  <div class="footer">每天一小步，成就更好的自己</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BOOK_QUOTES = [
+  { text: "富有是一件好事，它让你有能力帮助更多的人。", sub: "——《小狗钱钱》核心理念" },
+  { text: "不要抱怨。每次抱怨，都是在消耗让你变好的能量。", sub: "——钱钱的教导" },
+  { text: "当你决定做一件事，你就已经成功了一半。", sub: "——《小狗钱钱》" },
+  { text: "写下你的成功，无论多小。大树都是从种子开始的。", sub: "——成功日记的意义" },
+  { text: "你的梦想值得被认真对待，先把它写下来。", sub: "——钱钱的建议" },
+  { text: "钱本身没有好坏，关键在于使用它的人的心态。", sub: "——《小狗钱钱》" },
+  { text: "每天做一件让你离梦想更近的事。", sub: "——持续行动的力量" },
+  { text: "恐惧只有在你停下来的时候才能追上你。", sub: "——钱钱的智慧" },
+  { text: "先储蓄，再消费。让钱为你工作。", sub: "——理财第一原则" },
+  { text: "你值得拥有美好的生活，相信这一点是第一步。", sub: "——《小狗钱钱》" },
+  { text: "成功的人不是没有困难，而是选择继续前进。", sub: "——《小狗钱钱》" },
+  { text: "把注意力放在解决方案上，而不是问题上。", sub: "——钱钱的提醒" },
+];
+
+let entries = [];
+
+function todayStr() {
+  const d = new Date();
+  return d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+function load() {
+  try {
+    const s = localStorage.getItem('qianqian_v2');
+    if (s) entries = JSON.parse(s);
+  } catch(e) { entries = []; }
+}
+function save() {
+  try { localStorage.setItem('qianqian_v2', JSON.stringify(entries)); } catch(e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function nextQuote() {
+  const all = [
+    ...BOOK_QUOTES.map(q => ({ ...q, type: 'book' })),
+    ...entries.map(e => ({ text: e.text, sub: '我的记录 · ' + e.date, type: 'mine' }))
+  ];
+  const q = all[Math.floor(Math.random() * all.length)];
+  document.getElementById('quote-text').textContent = q.text;
+  document.getElementById('quote-sub').textContent = q.sub;
+  const badge = document.getElementById('quote-badge');
+  badge.className = 'quote-badge ' + (q.type === 'mine' ? 'badge-mine' : 'badge-book');
+  badge.textContent = q.type === 'mine' ? '我的记录' : '书中智慧';
+}
+
+function addEntry() {
+  const ta = document.getElementById('new-entry');
+  const text = ta.value.trim();
+  if (!text) { showToast('请写点什么 ✦'); return; }
+  entries.unshift({ text, date: todayStr(), dateKey: todayKey(), id: Date.now() });
+  save();
+  ta.value = '';
+  renderAll();
+  showToast('成功记录！继续加油 🎉');
+}
+
+function deleteEntry(id) {
+  entries = entries.filter(e => e.id !== id);
+  save();
+  renderAll();
+}
+
+function calcStreak() {
+  if (!entries.length) return 0;
+  const dates = [...new Set(entries.map(e => e.dateKey))].sort().reverse();
+  const today = todayKey();
+  const d = new Date();
+  let streak = 0;
+  for (let i = 0; i < 365; i++) {
+    const check = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    if (dates.includes(check)) { streak++; d.setDate(d.getDate() - 1); }
+    else if (i === 0) { d.setDate(d.getDate() - 1); const y = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; if (dates.includes(y)) { streak++; d.setDate(d.getDate() - 1); } else break; }
+    else break;
+  }
+  return streak;
+}
+
+function renderAll() {
+  document.getElementById('streak-num').textContent = calcStreak();
+  document.getElementById('total-num').textContent = entries.length;
+  const list = document.getElementById('diary-list');
+  if (!entries.length) {
+    list.innerHTML = '<div class="diary-empty">还没有记录，从今天开始吧</div>';
+    return;
+  }
+  list.innerHTML = entries.map(e => `
+    <div class="diary-entry">
+      <div class="entry-dot"></div>
+      <div class="entry-content">
+        <div class="entry-text">${e.text.replace(/</g,'&lt;')}</div>
+        <div class="entry-date">${e.date}</div>
+      </div>
+      <button class="entry-del" onclick="deleteEntry(${e.id})">×</button>
+    </div>
+  `).join('');
+}
+
+document.getElementById('today-date').textContent = todayStr();
+load();
+nextQuote();
+renderAll();
+</script>
+</body>
+</html>
